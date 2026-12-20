@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Aquesta línia fa que al mòbil el mapa ocupi tota la pantalla sense zoom estrany -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Mapa excursionista de Catalunya</title>
+    <!-- Per afegir-lo a la pantalla d'inici del mòbil com si fos una app -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icones/icona-192.png" />
+    <link rel="apple-touch-icon" href="icones/icona-192.png" />
+    <meta name="theme-color" content="#5e9e3e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mapa excursió" />
+    <script type="module" crossorigin src="/mapa-excursionista/assets/index-CC6ckaBy.js"></script>
+    <link rel="stylesheet" crossorigin href="/mapa-excursionista/assets/index-J6mFwwoO.css">
+  </head>
+  <body>
+    <!-- Aquí MapLibre hi dibuixa el mapa -->
+    <div id="mapa"></div>
+
+    <!-- Columna de l'esquerra: cercador i panell de capes -->
+    <div id="columna">
+      <!-- Cercador: busca quan prems Enter o la lupa (mai mentre escrius) -->
+      <form id="cerca" class="panell" role="search">
+        <input id="cerca-text" type="search" placeholder="Cerca un lloc o una ruta (GR 11)…" enterkeyhint="search" autocomplete="off" />
+        <button type="submit" aria-label="Cercar">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+        </button>
+      </form>
+      <ul id="resultats" class="panell" hidden></ul>
+
+      <!-- Panell de capes: es plega tocant el títol -->
+      <div id="panell-capes" class="panell">
+        <button id="capes-titol" type="button" aria-expanded="true">Capes <span aria-hidden="true">▾</span></button>
+        <div id="capes-llista">
+          <label><input type="checkbox" id="capa-tintes" checked /> Tintes d'altitud</label>
+          <label><input type="checkbox" id="capa-relleu" checked /> Relleu ombrejat</label>
+          <label><input type="checkbox" id="capa-corbes" checked /> Corbes de nivell</label>
+          <label><input type="checkbox" id="capa-fons" checked /> Bosc, aigua i pobles</label>
+          <label><input type="checkbox" id="capa-camins" checked /> Camins i corriols</label>
+          <label><input type="checkbox" id="capa-rutes" checked /> Rutes GR · PR · SL</label>
+          <label><input type="checkbox" id="capa-punts" checked /> Cims, refugis i fonts</label>
+          <label><input type="checkbox" id="capa-3d" /> Terreny 3D</label>
+        </div>
+      </div>
+
+      <!-- Zones baixades per fer servir el mapa sense connexió (foraLinia.js) -->
+      <div id="panell-zones" class="panell plegat">
+        <button id="zones-titol" type="button" aria-expanded="false">Sense connexió <span aria-hidden="true">▾</span></button>
+        <div id="zones-contingut"></div>
+      </div>
+    </div>
+
+    <!-- Fitxa de l'element clicat (camí, ruta o punt) -->
+    <div id="fitxa" class="panell" hidden>
+      <button id="fitxa-tancar" type="button" aria-label="Tancar">×</button>
+      <div id="fitxa-contingut"></div>
+    </div>
+
+    <!-- Indicador d'altitud i zoom -->
+    <div id="info" class="panell"></div>
+
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Mapa excursionista de Catalunya",
+  "short_name": "Mapa excursió",
+  "description": "Mapa topogràfic i excursionista de Catalunya (ús personal)",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef0e6",
+  "theme_color": "#5e9e3e",
+  "icons": [
+    { "src": "icones/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icona-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
